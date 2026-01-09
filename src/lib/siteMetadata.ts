@@ -3,7 +3,7 @@
  * Update siteUrl with your actual production domain
  */
 export const siteMetadata = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "fashion.eligtsol.com",
   title: "The Fashion Edit | USA & UAE Jewelry Trends",
   description:
     "Fashion and jewelry blog covering USA & UAE trends, styling guides, gift ideas, and modern jewelry essentials.",
