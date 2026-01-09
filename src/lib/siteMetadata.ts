@@ -3,7 +3,7 @@
  * Update siteUrl with your actual production domain
  */
 export const siteMetadata = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "fashion.eligtsol.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://fashion.eligtsol.com",
   title: "The Fashion Edit | USA & UAE Jewelry Trends",
   description:
     "Fashion and jewelry blog covering USA & UAE trends, styling guides, gift ideas, and modern jewelry essentials.",
@@ -17,7 +17,11 @@ export const siteMetadata = {
  * Gets absolute URL for a given path
  */
 export function getAbsoluteUrl(path: string): string {
-  const baseUrl = siteMetadata.siteUrl.replace(/\/$/, "");
+  let baseUrl = siteMetadata.siteUrl.replace(/\/$/, "");
+  // Ensure protocol is present
+  if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) {
+    baseUrl = `https://${baseUrl}`;
+  }
   const cleanPath = path.startsWith("/") ? path : `/${path}`;
   return `${baseUrl}${cleanPath}`;
 }
@@ -29,7 +33,11 @@ export function getAbsoluteImageUrl(imagePath: string): string {
   if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
     return imagePath;
   }
-  const baseUrl = siteMetadata.siteUrl.replace(/\/$/, "");
+  let baseUrl = siteMetadata.siteUrl.replace(/\/$/, "");
+  // Ensure protocol is present
+  if (!baseUrl.startsWith("http://") && !baseUrl.startsWith("https://")) {
+    baseUrl = `https://${baseUrl}`;
+  }
   const cleanPath = imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
   return `${baseUrl}${cleanPath}`;
 }
