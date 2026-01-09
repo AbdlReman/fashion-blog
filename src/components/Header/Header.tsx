@@ -13,7 +13,10 @@ export default function Header() {
         </Link>
         <nav className={styles.nav}>
           <Link href="/" className={styles.navLink}>
-            All Posts
+            Home
+          </Link>
+          <Link href="/blog" className={styles.navLink}>
+            Blog
           </Link>
           {CATEGORIES.map((category) => (
             <Link

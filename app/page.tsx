@@ -7,7 +7,8 @@ import styles from "./page.module.css";
 
 export default async function Home() {
   const posts = await getAllPosts();
-  const featuredPosts = posts.slice(0, 3);
+  const latestPosts = posts.slice(0, 3);
+  const morePosts = posts.slice(3, 12); // Next 9 posts
 
   return (
     <>
@@ -39,9 +40,9 @@ export default async function Home() {
                 <Link href="/category/fashion" className={styles.heroButtonPrimary}>
                   Explore Trends
                 </Link>
-                {featuredPosts.length > 0 && (
+                {latestPosts.length > 0 && (
                   <Link 
-                    href={`/blog/${featuredPosts[0].slug}`} 
+                    href={`/blog/${latestPosts[0].slug}`} 
                     className={styles.heroButtonSecondary}
                   >
                     Read Latest
@@ -52,7 +53,7 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Featured Posts Section */}
+        {/* Latest Articles Section - First 3 Posts */}
         <section className={styles.featuredSection}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
@@ -62,12 +63,12 @@ export default async function Home() {
               </p>
             </div>
             <div className={styles.featuredGrid}>
-              {featuredPosts.map((post) => (
+              {latestPosts.map((post) => (
                 <PostCard key={post.slug} post={post} />
               ))}
             </div>
             <div className={styles.viewAllLink}>
-              <Link href="/#posts" className={styles.viewAllButton}>
+              <Link href="/blog" className={styles.viewAllButton}>
                 View All Posts →
               </Link>
             </div>
@@ -231,24 +232,32 @@ export default async function Home() {
                 Get the latest fashion and jewelry insights delivered to your inbox. 
                 Discover trends, styling tips, and exclusive content.
               </p>
-              <Link href="/category/fashion" className={styles.ctaButton}>
+              <Link href="/blog" className={styles.ctaButton}>
                 Explore Our Blog →
               </Link>
             </div>
           </div>
         </section>
 
-        {/* Latest Posts Grid */}
-        {posts.length > 3 && (
+        {/* More Articles Section - Next 9 Posts */}
+        {morePosts.length > 0 && (
           <section id="posts" className={styles.postsSection}>
             <div className={styles.container}>
               <div className={styles.sectionHeader}>
                 <h2 className={styles.sectionTitle}>More Articles</h2>
+                <p className={styles.sectionDescription}>
+                  Discover more fashion and jewelry insights
+                </p>
               </div>
               <div className={styles.postsGrid}>
-                {posts.slice(3).map((post) => (
+                {morePosts.map((post) => (
                   <PostCard key={post.slug} post={post} />
                 ))}
+              </div>
+              <div className={styles.viewAllLink}>
+                <Link href="/blog" className={styles.viewAllButton}>
+                  View All Posts →
+                </Link>
               </div>
             </div>
           </section>
