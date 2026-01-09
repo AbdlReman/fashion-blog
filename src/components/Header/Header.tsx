@@ -1,8 +1,5 @@
 import Link from "next/link";
-import { Category } from "@/src/types/post";
 import styles from "./Header.module.css";
-
-const CATEGORIES: Category[] = ["USA", "UAE", "Fashion"];
 
 export default function Header() {
   return (
@@ -18,15 +15,9 @@ export default function Header() {
           <Link href="/blog" className={styles.navLink}>
             Blog
           </Link>
-          {CATEGORIES.map((category) => (
-            <Link
-              key={category}
-              href={`/category/${category.toLowerCase()}`}
-              className={styles.navLink}
-            >
-              {category}
-            </Link>
-          ))}
+          <Link href="/category/fashion" className={styles.navLink}>
+            Fashion
+          </Link>
         </nav>
       </div>
     </header>
