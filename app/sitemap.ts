@@ -1,0 +1,46 @@
+import { MetadataRoute } from "next";
+import { getAllPosts, getAllCategories } from "@/src/lib/posts";
+import { siteMetadata, getAbsoluteUrl } from "@/src/lib/siteMetadata";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getAllPosts();
+  const categories = getAllCategories();
+
+  // Home page
+  const routes: MetadataRoute.Sitemap = [
+    {
+      url: getAbsoluteUrl("/"),
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 1,
+    },
+    {
+      url: getAbsoluteUrl("/blog"),
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+  ];
+
+  // Category pages
+  categories.forEach((category) => {
+    routes.push({
+      url: getAbsoluteUrl(`/category/${category.toLowerCase()}`),
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  });
+
+  // Blog post pages
+  posts.forEach((post) => {
+    routes.push({
+      url: getAbsoluteUrl(`/blog/${post.slug}`),
+      lastModified: new Date(post.date),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  });
+
+  return routes;
+}

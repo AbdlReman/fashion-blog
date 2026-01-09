@@ -1,17 +1,77 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { Metadata } from "next";
+import Script from "next/script";
 import { getAllPosts } from "@/src/lib/posts";
 import Header from "@/src/components/Header/Header";
 import PostCard from "@/src/components/PostCard/PostCard";
+import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: siteMetadata.title,
+  description: siteMetadata.description,
+  keywords: siteMetadata.keywords.split(", "),
+  robots: "index, follow",
+  alternates: {
+    canonical: getAbsoluteUrl("/"),
+  },
+  openGraph: {
+    type: "website",
+    url: getAbsoluteUrl("/"),
+    title: siteMetadata.title,
+    description: siteMetadata.description,
+    images: [
+      {
+        url: getAbsoluteImageUrl(siteMetadata.logo),
+        width: 1200,
+        height: 630,
+        alt: "The Fashion Edit",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteMetadata.title,
+    description: siteMetadata.description,
+    images: [getAbsoluteImageUrl(siteMetadata.logo)],
+  },
+};
 
 export default async function Home() {
   const posts = await getAllPosts();
   const latestPosts = posts.slice(0, 3);
   const morePosts = posts.slice(3, 12); // Next 9 posts
 
+  // JSON-LD structured data
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "The Fashion Edit",
+    url: siteMetadata.siteUrl,
+    logo: getAbsoluteImageUrl(siteMetadata.logo),
+    sameAs: [],
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "The Fashion Edit",
+    url: siteMetadata.siteUrl,
+  };
+
   return (
     <>
+      <Script
+        id="organization-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
+      <Script
+        id="website-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+      />
       <Header />
       <main>
         {/* Hero Section */}

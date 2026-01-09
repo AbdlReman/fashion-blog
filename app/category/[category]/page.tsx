@@ -8,6 +8,7 @@ import {
 import { Category } from "@/src/types/post";
 import Header from "@/src/components/Header/Header";
 import PostCard from "@/src/components/PostCard/PostCard";
+import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
 import styles from "./page.module.css";
 
 interface PageProps {
@@ -39,9 +40,43 @@ export async function generateMetadata({
     };
   }
 
+  const canonicalUrl = getAbsoluteUrl(`/category/${category}`);
+  const title = `${categoryNormalized} Posts | Fashion & Jewelry Blog`;
+  const description = `Browse all ${categoryNormalized} fashion and jewelry posts. Discover the latest trends, styling tips, and shopping guides.`;
+
   return {
-    title: `${categoryNormalized} Posts | Fashion & Jewelry Blog`,
-    description: `Browse all ${categoryNormalized} fashion and jewelry posts. Discover the latest trends, styling tips, and shopping guides.`,
+    title,
+    description,
+    keywords: [
+      ...siteMetadata.keywords.split(", "),
+      categoryNormalized.toLowerCase(),
+      `${categoryNormalized} fashion`,
+      `${categoryNormalized} jewelry`,
+    ],
+    robots: "index, follow",
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: "website",
+      url: canonicalUrl,
+      title,
+      description,
+      images: [
+        {
+          url: getAbsoluteImageUrl(siteMetadata.logo),
+          width: 1200,
+          height: 630,
+          alt: `${categoryNormalized} Posts`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [getAbsoluteImageUrl(siteMetadata.logo)],
+    },
   };
 }
 

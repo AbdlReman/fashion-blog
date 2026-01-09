@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteMetadata, getAbsoluteUrl } from "@/src/lib/siteMetadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,8 +14,50 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fashion & Jewelry Blog | USA & UAE Style",
-  description: "Discover the latest fashion and jewelry trends from USA and UAE. Expert guides on styling, shopping, and caring for your precious pieces.",
+  metadataBase: new URL(siteMetadata.siteUrl),
+  title: {
+    default: siteMetadata.title,
+    template: `%s | ${siteMetadata.title}`,
+  },
+  description: siteMetadata.description,
+  keywords: siteMetadata.keywords.split(", "),
+  authors: [{ name: siteMetadata.author }],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteMetadata.siteUrl,
+    siteName: "The Fashion Edit",
+    title: siteMetadata.title,
+    description: siteMetadata.description,
+    images: [
+      {
+        url: getAbsoluteUrl(siteMetadata.logo),
+        width: 1200,
+        height: 630,
+        alt: "The Fashion Edit",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteMetadata.title,
+    description: siteMetadata.description,
+    images: [getAbsoluteUrl(siteMetadata.logo)],
+  },
+  alternates: {
+    canonical: siteMetadata.siteUrl,
+  },
 };
 
 export default function RootLayout({

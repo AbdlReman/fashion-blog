@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { getPostBySlug, getAllSlugs } from "@/src/lib/posts";
 import Header from "@/src/components/Header/Header";
 import TagList from "@/src/components/TagList/TagList";
+import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
 import styles from "./page.module.css";
 
 interface PageProps {
@@ -29,13 +31,41 @@ export async function generateMetadata({
     };
   }
 
+  const canonicalUrl = getAbsoluteUrl(`/blog/${slug}`);
+  const imageUrl = getAbsoluteImageUrl(post.coverImageUrl);
+
   return {
     title: post.seoTitle,
     description: post.seoDescription,
+    keywords: [
+      ...siteMetadata.keywords.split(", "),
+      ...post.tags,
+      post.category,
+    ],
+    robots: "index, follow",
+    alternates: {
+      canonical: canonicalUrl,
+    },
     openGraph: {
+      type: "article",
+      url: canonicalUrl,
       title: post.seoTitle,
       description: post.seoDescription,
-      images: [post.coverImageUrl],
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
+      publishedTime: post.date,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.seoTitle,
+      description: post.seoDescription,
+      images: [imageUrl],
     },
   };
 }
@@ -51,8 +81,44 @@ export default async function BlogPost({ params }: PageProps) {
   const categoryClass =
     styles[`category${post.category}`] || styles.categoryDefault;
 
+  const canonicalUrl = getAbsoluteUrl(`/blog/${post.slug}`);
+  const imageUrl = getAbsoluteImageUrl(post.coverImageUrl);
+
+  // JSON-LD structured data for BlogPosting
+  const blogPostingJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: imageUrl,
+    datePublished: post.date,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+    author: {
+      "@type": "Person",
+      name: "The Fashion Edit",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "The Fashion Edit",
+      logo: {
+        "@type": "ImageObject",
+        url: getAbsoluteImageUrl(siteMetadata.logo),
+      },
+    },
+    keywords: post.tags.join(", "),
+    articleSection: post.category,
+  };
+
   return (
     <>
+      <Script
+        id="blogposting-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd) }}
+      />
       <Header />
       <article className={styles.article}>
         <div className={styles.container}>
