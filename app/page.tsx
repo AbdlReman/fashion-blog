@@ -33,7 +33,7 @@ export default async function Home() {
                 Discover Timeless Elegance
               </h1>
               <p className={styles.heroSubtitle}>
-                Explore the latest fashion and jewelry trends from USA and UAE. 
+                Explore the latest fashion and jewelry trends from USA and UAE.
                 Expert guides on styling, shopping, and caring for your precious pieces.
               </p>
               <div className={styles.heroButtons}>
@@ -41,8 +41,8 @@ export default async function Home() {
                   Explore Trends
                 </Link>
                 {latestPosts.length > 0 && (
-                  <Link 
-                    href={`/blog/${latestPosts[0].slug}`} 
+                  <Link
+                    href={`/blog/${latestPosts[0].slug}`}
                     className={styles.heroButtonSecondary}
                   >
                     Read Latest
@@ -146,7 +146,7 @@ export default async function Home() {
         </section>
 
         {/* Image Gallery Section */}
-        <section className={styles.gallerySection}>
+        {/* <section className={styles.gallerySection}>
           <div className={styles.container}>
             <div className={styles.sectionHeader}>
               <h2 className={styles.sectionTitle}>Inspired Collections</h2>
@@ -211,7 +211,7 @@ export default async function Home() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Call to Action Section */}
         <section className={styles.ctaSection}>
@@ -229,7 +229,7 @@ export default async function Home() {
             <div className={styles.ctaContent}>
               <h2 className={styles.ctaTitle}>Stay Updated</h2>
               <p className={styles.ctaDescription}>
-                Get the latest fashion and jewelry insights delivered to your inbox. 
+                Get the latest fashion and jewelry insights delivered to your inbox.
                 Discover trends, styling tips, and exclusive content.
               </p>
               <Link href="/blog" className={styles.ctaButton}>
