@@ -1,121 +1,240 @@
 .card {
   background: white;
-  border: 1px solid #e5e5e5;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  transition: box-shadow 0.2s, transform 0.2s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+  height: 100%;
 }
 
 .card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
 }
 
 .imageLink {
   display: block;
   width: 100%;
   text-decoration: none;
+  position: relative;
+  overflow: hidden;
 }
 
 .imageContainer {
   position: relative;
   width: 100%;
-  padding-top: 56.25%; /* 16:9 aspect ratio */
+  padding-top: 62.5%; /* 16:10 aspect ratio for better visual */
   overflow: hidden;
-  background: #f5f5f5;
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
 }
 
 .image {
   object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.08);
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.02) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.card:hover .imageOverlay {
+  opacity: 1;
 }
 
 .content {
-  padding: 1.5rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1rem;
   flex: 1;
 }
 
 .meta {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
+  margin-bottom: 0.25rem;
 }
 
 .category {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
+  padding: 0.35rem 0.875rem;
+  border-radius: 24px;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
+  transition: all 0.2s ease;
 }
 
 .categoryUSA {
-  background: #e3f2fd;
-  color: #1976d2;
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  color: #1565c0;
+  box-shadow: 0 2px 4px rgba(21, 101, 192, 0.1);
 }
 
 .categoryUAE {
-  background: #fff3e0;
-  color: #f57c00;
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  color: #e65100;
+  box-shadow: 0 2px 4px rgba(230, 81, 0, 0.1);
 }
 
 .categoryFashion {
-  background: #f3e5f5;
-  color: #7b1fa2;
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  color: #6a1b9a;
+  box-shadow: 0 2px 4px rgba(106, 27, 154, 0.1);
 }
 
 .categoryDefault {
-  background: #f5f5f5;
-  color: #666;
+  background: linear-gradient(135deg, #f5f5f5 0%, #eeeeee 100%);
+  color: #616161;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card:hover .category {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 .date {
-  color: #888;
-  font-size: 0.875rem;
+  color: #9e9e9e;
+  font-size: 0.813rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
 }
 
 .titleLink {
   text-decoration: none;
   color: inherit;
+  display: block;
 }
 
 .title {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: 700;
+  line-height: 1.35;
   color: #1a1a1a;
-  transition: color 0.2s;
+  transition: color 0.3s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 4.05rem;
+}
+
+.card:hover .title {
+  color: #424242;
 }
 
 .titleLink:hover .title {
-  color: #666;
+  color: #1976d2;
 }
 
 .excerpt {
-  color: #666;
-  line-height: 1.6;
+  color: #757575;
+  line-height: 1.7;
   margin: 0;
   flex: 1;
+  font-size: 0.938rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 4.785rem;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.readMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1976d2;
+  font-size: 0.938rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  padding: 0.5rem 0;
+}
+
+.readMore:hover {
+  color: #1565c0;
+  gap: 0.75rem;
+}
+
+.readMore::after {
+  content: '';
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.readMore:hover::after {
+  transform: translateX(2px);
 }
 
 @media (max-width: 768px) {
+  .content {
+    padding: 1.5rem;
+    gap: 0.875rem;
+  }
+
+  .title {
+    font-size: 1.313rem;
+    min-height: 3.545rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .excerpt {
+    font-size: 0.875rem;
+    min-height: 4.375rem;
+    -webkit-line-clamp: 3;
+  }
+
+  .category {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.688rem;
+  }
+
+  .date {
+    font-size: 0.75rem;
+  }
+
+  .readMore {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
   .content {
     padding: 1.25rem;
   }
 
   .title {
-    font-size: 1.25rem;
+    font-size: 1.188rem;
   }
 
-  .excerpt {
-    font-size: 0.9rem;
+  .imageContainer {
+    padding-top: 56.25%; /* 16:9 on mobile */
   }
 }

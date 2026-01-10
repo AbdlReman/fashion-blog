@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Post } from "@/src/types/post";
-import TagList from "../TagList/TagList";
 import styles from "./PostCard.module.css";
 
 interface PostCardProps {
@@ -22,6 +21,7 @@ export default function PostCard({ post }: PostCardProps) {
             className={styles.image}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
+          <div className={styles.imageOverlay} />
         </div>
       </Link>
       <div className={styles.content}>
@@ -32,7 +32,7 @@ export default function PostCard({ post }: PostCardProps) {
           <time dateTime={post.date} className={styles.date}>
             {new Date(post.date).toLocaleDateString("en-US", {
               year: "numeric",
-              month: "long",
+              month: "short",
               day: "numeric",
             })}
           </time>
@@ -41,7 +41,11 @@ export default function PostCard({ post }: PostCardProps) {
           <h2 className={styles.title}>{post.title}</h2>
         </Link>
         <p className={styles.excerpt}>{post.excerpt}</p>
-        <TagList tags={post.tags} />
+        <div className={styles.footer}>
+          <Link href={`/blog/${post.slug}`} className={styles.readMore}>
+            Read More →
+          </Link>
+        </div>
       </div>
     </article>
   );
