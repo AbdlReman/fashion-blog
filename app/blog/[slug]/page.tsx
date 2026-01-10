@@ -144,10 +144,12 @@ export default async function BlogPost({ params }: PageProps) {
             <Image
               src={post.coverImageUrl}
               alt={post.title}
-              fill
+              width={1920}
+              height={1080}
               className={styles.image}
               priority
               sizes="100vw"
+              unoptimized={true}
             />
           </div>
 
