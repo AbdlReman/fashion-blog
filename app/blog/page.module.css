@@ -5,7 +5,7 @@
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -31,10 +31,21 @@
   margin-right: auto;
 }
 
-.grid {
+.layout {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.postsContainer {
+  min-width: 0;
+}
+
+.postsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .empty {
@@ -42,6 +53,35 @@
   color: #888;
   font-size: 1.125rem;
   padding: 3rem 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sidebarContainer {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+}
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: 1fr 340px;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .sidebarContainer {
+    position: relative;
+    top: 0;
+    order: -1;
+  }
 }
 
 @media (max-width: 768px) {
@@ -53,6 +93,10 @@
     padding: 0 1.5rem;
   }
 
+  .header {
+    margin-bottom: 2rem;
+  }
+
   .title {
     font-size: 2rem;
   }
@@ -61,8 +105,21 @@
     font-size: 1.125rem;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
+  .layout {
     gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: 1.5rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
   }
 }
