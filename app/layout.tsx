@@ -73,7 +73,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-5TX455RBJH"
+          src="https://www.googletagmanager.com/gtag/js?id=G-4W47MPSXKH"
           strategy="afterInteractive"
         />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -81,7 +81,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-5TX455RBJH');
+            gtag('config', 'G-4W47MPSXKH');
           `}
         </Script>
         {children}
