@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { getPostBySlug, getAllSlugs } from "@/src/lib/posts";
 import Header from "@/src/components/Header/Header";
+import Footer from "@/src/components/Footer/Footer";
 import TagList from "@/src/components/TagList/TagList";
 import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
 import styles from "./page.module.css";
@@ -98,11 +99,11 @@ export default async function BlogPost({ params }: PageProps) {
     },
     author: {
       "@type": "Person",
-      name: "The Fashion Edit",
+      name: "GlowFash",
     },
     publisher: {
       "@type": "Organization",
-      name: "The Fashion Edit",
+      name: "GlowFash",
       logo: {
         "@type": "ImageObject",
         url: getAbsoluteImageUrl(siteMetadata.logo),
@@ -159,6 +160,7 @@ export default async function BlogPost({ params }: PageProps) {
           />
         </div>
       </article>
+      <Footer />
     </>
   );
 }

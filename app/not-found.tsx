@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Header from "@/src/components/Header/Header";
+import Footer from "@/src/components/Footer/Footer";
 import styles from "./not-found.module.css";
 
 export default function NotFound() {
@@ -15,6 +16,7 @@ export default function NotFound() {
           </Link>
         </div>
       </main>
+      <Footer />
     </>
   );
 }

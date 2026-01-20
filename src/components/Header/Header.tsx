@@ -6,7 +6,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.container}>
         <Link href="/" className={styles.logo}>
-          <h1>Fashion & Jewelry Blog</h1>
+          <h1>GlowFash</h1>
         </Link>
         <nav className={styles.nav}>
           <Link href="/" className={styles.navLink}>
@@ -17,6 +17,9 @@ export default function Header() {
           </Link>
           <Link href="/category/fashion" className={styles.navLink}>
             Fashion
+          </Link>
+          <Link href="/contact" className={styles.navLink}>
+            Contact
           </Link>
         </nav>
       </div>

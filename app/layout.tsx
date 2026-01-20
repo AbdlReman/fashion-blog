@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteMetadata.siteUrl,
-    siteName: "The Fashion Edit",
+    siteName: "GlowFash",
     title: siteMetadata.title,
     description: siteMetadata.description,
     images: [
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
         url: getAbsoluteUrl(siteMetadata.logo),
         width: 1200,
         height: 630,
-        alt: "The Fashion Edit",
+        alt: "GlowFash",
       },
     ],
   },

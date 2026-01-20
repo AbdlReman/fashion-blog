@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { getAllPosts } from "@/src/lib/posts";
 import Header from "@/src/components/Header/Header";
+import Footer from "@/src/components/Footer/Footer";
 import PostCard from "@/src/components/PostCard/PostCard";
 import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
 import styles from "./page.module.css";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
         url: getAbsoluteImageUrl(siteMetadata.logo),
         width: 1200,
         height: 630,
-        alt: "The Fashion Edit",
+        alt: "GlowFash",
       },
     ],
   },
@@ -47,7 +48,7 @@ export default async function Home() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "The Fashion Edit",
+    name: "GlowFash",
     url: siteMetadata.siteUrl,
     logo: getAbsoluteImageUrl(siteMetadata.logo),
     sameAs: [],
@@ -56,7 +57,7 @@ export default async function Home() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "The Fashion Edit",
+    name: "GlowFash",
     url: siteMetadata.siteUrl,
   };
 
@@ -323,6 +324,7 @@ export default async function Home() {
           </section>
         )}
       </main>
+      <Footer />
     </>
   );
 }

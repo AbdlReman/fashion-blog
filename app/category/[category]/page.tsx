@@ -7,6 +7,7 @@ import {
 } from "@/src/lib/posts";
 import { Category } from "@/src/types/post";
 import Header from "@/src/components/Header/Header";
+import Footer from "@/src/components/Footer/Footer";
 import PostCard from "@/src/components/PostCard/PostCard";
 import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
 import styles from "./page.module.css";
@@ -113,6 +114,7 @@ export default async function CategoryPage({ params }: PageProps) {
           )}
         </div>
       </main>
+      <Footer />
     </>
   );
 }

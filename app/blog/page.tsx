@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/src/lib/posts";
 import Header from "@/src/components/Header/Header";
+import Footer from "@/src/components/Footer/Footer";
 import BlogPostCard from "@/src/components/BlogPostCard/BlogPostCard";
 import BlogSidebar from "@/src/components/BlogSidebar/BlogSidebar";
 import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
@@ -68,6 +69,7 @@ export default async function BlogPage() {
           </div>
         </div>
       </main>
+      <Footer />
     </>
   );
 }
