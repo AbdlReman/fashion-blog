@@ -59,6 +59,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteMetadata.siteUrl,
   },
+  other: {
+    "msvalidate.01": "7E5626243C7C92035CB016FB6353E4BD",
+  },
 };
 
 export default function RootLayout({
