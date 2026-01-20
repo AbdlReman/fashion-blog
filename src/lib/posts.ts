@@ -1,7 +1,7 @@
 import { Post, Category } from "@/src/types/post";
 
 // Valid categories
-export const CATEGORIES: readonly Category[] = ["USA", "UAE", "Fashion"] as const;
+export const CATEGORIES: readonly Category[] = ["USA Fashion", "UAE Fashion", "Fashion"] as const;
 
 /**
  * Validates if a string is a valid category

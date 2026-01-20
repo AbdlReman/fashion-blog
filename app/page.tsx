@@ -146,7 +146,7 @@ export default async function Home() {
               </p>
             </div>
             <div className={styles.categoryGrid}>
-              <Link href="/category/usa" className={styles.categoryCard}>
+              <Link href="/category/usa-fashion" className={styles.categoryCard}>
                 <div className={styles.categoryImageContainer}>
                   <Image
                     src="/assets/images/jan/Accessorize_It_All-_How_Rings_Complete_Your_Style_Story.jpg"
@@ -158,14 +158,14 @@ export default async function Home() {
                   <div className={styles.categoryOverlay} />
                 </div>
                 <div className={styles.categoryContent}>
-                  <h3 className={styles.categoryTitle}>USA</h3>
+                  <h3 className={styles.categoryTitle}>USA Fashion</h3>
                   <p className={styles.categoryDescription}>
                     Latest trends and styling tips from America
                   </p>
                 </div>
               </Link>
 
-              <Link href="/category/uae" className={styles.categoryCard}>
+              <Link href="/category/uae-fashion" className={styles.categoryCard}>
                 <div className={styles.categoryImageContainer}>
                   <Image
                     src="/assets/images/jan/Necklace_Sets_That_Steal_the_Spotlight_Because_You_Deserve_Nothing_Less_04b2ce65-0b00-4ad9-908f-3cc0ff6712f0.png"
@@ -177,7 +177,7 @@ export default async function Home() {
                   <div className={styles.categoryOverlay} />
                 </div>
                 <div className={styles.categoryContent}>
-                  <h3 className={styles.categoryTitle}>UAE</h3>
+                  <h3 className={styles.categoryTitle}>UAE Fashion</h3>
                   <p className={styles.categoryDescription}>
                     Elegant Middle Eastern fashion and jewelry
                   </p>

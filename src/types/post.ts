@@ -1,4 +1,4 @@
-export type Category = "USA" | "UAE" | "Fashion";
+export type Category = "USA Fashion" | "UAE Fashion" | "Fashion";
 
 export interface Post {
   slug: string;

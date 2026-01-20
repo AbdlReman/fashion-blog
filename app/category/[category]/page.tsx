@@ -19,7 +19,7 @@ interface PageProps {
 export async function generateStaticParams() {
   const categories = getAllCategories();
   return categories.map((category) => ({
-    category: category.toLowerCase(),
+    category: category.toLowerCase().replace(/\s+/g, "-"),
   }));
 }
 
@@ -27,13 +27,16 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { category } = await params;
-  // Convert to proper case: "fashion" -> "Fashion", "usa" -> "USA", "uae" -> "UAE"
-  const categoryProper = category.charAt(0).toUpperCase() + category.slice(1).toLowerCase();
-  
-  // Handle special cases for USA and UAE (should be all uppercase)
-  const categoryNormalized = categoryProper === "Usa" ? "USA" : 
-                            categoryProper === "Uae" ? "UAE" : 
-                            categoryProper;
+  // Convert URL slug to category name: "usa-fashion" -> "USA Fashion", "uae-fashion" -> "UAE Fashion", "fashion" -> "Fashion"
+  const categoryNormalized = category
+    .split("-")
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (lower === "usa") return "USA";
+      if (lower === "uae") return "UAE";
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(" ");
 
   if (!isValidCategory(categoryNormalized as Category)) {
     return {
@@ -83,13 +86,16 @@ export async function generateMetadata({
 
 export default async function CategoryPage({ params }: PageProps) {
   const { category } = await params;
-  // Convert to proper case: "fashion" -> "Fashion", "usa" -> "USA", "uae" -> "UAE"
-  const categoryProper = category.charAt(0).toUpperCase() + category.slice(1).toLowerCase();
-  
-  // Handle special cases for USA and UAE (should be all uppercase)
-  const categoryNormalized = categoryProper === "Usa" ? "USA" : 
-                            categoryProper === "Uae" ? "UAE" : 
-                            categoryProper;
+  // Convert URL slug to category name: "usa-fashion" -> "USA Fashion", "uae-fashion" -> "UAE Fashion", "fashion" -> "Fashion"
+  const categoryNormalized = category
+    .split("-")
+    .map((word) => {
+      const lower = word.toLowerCase();
+      if (lower === "usa") return "USA";
+      if (lower === "uae") return "UAE";
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(" ");
 
   if (!isValidCategory(categoryNormalized as Category)) {
     notFound();
