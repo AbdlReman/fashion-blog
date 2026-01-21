@@ -37,9 +37,9 @@ export default function BlogSidebar({ allPosts }: BlogSidebarProps) {
 
   const categoryCounts = useMemo(() => {
     const counts: Record<Category, number> = {
-      USA: 0,
-      UAE: 0,
-      Fashion: 0,
+      "USA Fashion": 0,
+      "UAE Fashion": 0,
+      "Fashion": 0,
     };
     allPosts.forEach((post) => {
       counts[post.category]++;
