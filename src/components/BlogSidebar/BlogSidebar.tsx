@@ -13,7 +13,7 @@ interface BlogSidebarProps {
 
 export default function BlogSidebar({ allPosts }: BlogSidebarProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const latestPosts = allPosts.slice(0, 3);
+  const latestPosts = allPosts.slice(0, 10);
 
   // Filter posts based on search query
   const filteredPosts = useMemo(() => {
