@@ -5,9 +5,26 @@
 }
 
 .container {
-  max-width: 800px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 2rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contentWrapper {
+  min-width: 0;
+}
+
+.sidebarContainer {
+  position: sticky;
+  top: 100px;
+  align-self: start;
 }
 
 .header {
@@ -135,6 +152,26 @@
 
 .content :global(a:hover) {
   color: #1565c0;
+}
+
+@media (max-width: 1200px) {
+  .layout {
+    grid-template-columns: 1fr 340px;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .sidebarContainer {
+    position: relative;
+    top: 0;
+    order: -1;
+  }
 }
 
 @media (max-width: 768px) {

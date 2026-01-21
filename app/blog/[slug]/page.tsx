@@ -2,10 +2,11 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import type { Metadata } from "next";
 import Script from "next/script";
-import { getPostBySlug, getAllSlugs } from "@/src/lib/posts";
+import { getPostBySlug, getAllSlugs, getAllPosts } from "@/src/lib/posts";
 import Header from "@/src/components/Header/Header";
 import Footer from "@/src/components/Footer/Footer";
 import TagList from "@/src/components/TagList/TagList";
+import BlogSidebar from "@/src/components/BlogSidebar/BlogSidebar";
 import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
 import styles from "./page.module.css";
 
@@ -74,6 +75,7 @@ export async function generateMetadata({
 export default async function BlogPost({ params }: PageProps) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
+  const allPosts = await getAllPosts();
 
   if (!post) {
     notFound();
@@ -123,41 +125,48 @@ export default async function BlogPost({ params }: PageProps) {
       <Header />
       <article className={styles.article}>
         <div className={styles.container}>
-          <div className={styles.header}>
-            <div className={styles.meta}>
-              <span className={`${styles.category} ${categoryClass}`}>
-                {post.category}
-              </span>
-              <time dateTime={post.date} className={styles.date}>
-                {new Date(post.date).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
+          <div className={styles.layout}>
+            <div className={styles.contentWrapper}>
+              <div className={styles.header}>
+                <div className={styles.meta}>
+                  <span className={`${styles.category} ${categoryClass}`}>
+                    {post.category}
+                  </span>
+                  <time dateTime={post.date} className={styles.date}>
+                    {new Date(post.date).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })}
+                  </time>
+                </div>
+                <h1 className={styles.title}>{post.title}</h1>
+                <p className={styles.excerpt}>{post.excerpt}</p>
+                <TagList tags={post.tags} />
+              </div>
+
+              <div className={styles.imageContainer}>
+                <Image
+                  src={post.coverImageUrl}
+                  alt={post.title}
+                  width={1920}
+                  height={1080}
+                  className={styles.image}
+                  priority
+                  sizes="100vw"
+                  unoptimized={true}
+                />
+              </div>
+
+              <div
+                className={styles.content}
+                dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+              />
             </div>
-            <h1 className={styles.title}>{post.title}</h1>
-            <p className={styles.excerpt}>{post.excerpt}</p>
-            <TagList tags={post.tags} />
+            <aside className={styles.sidebarContainer}>
+              <BlogSidebar allPosts={allPosts} />
+            </aside>
           </div>
-
-          <div className={styles.imageContainer}>
-            <Image
-              src={post.coverImageUrl}
-              alt={post.title}
-              width={1920}
-              height={1080}
-              className={styles.image}
-              priority
-              sizes="100vw"
-              unoptimized={true}
-            />
-          </div>
-
-          <div
-            className={styles.content}
-            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-          />
         </div>
       </article>
       <Footer />
