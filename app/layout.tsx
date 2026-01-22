@@ -84,6 +84,11 @@ export default function RootLayout({
             gtag('config', 'G-4W47MPSXKH');
           `}
         </Script>
+        <Script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="M7D26EMlVyMcXhjyiFjX3w"
+          strategy="afterInteractive"
+        />
         {children}
       </body>
     </html>
