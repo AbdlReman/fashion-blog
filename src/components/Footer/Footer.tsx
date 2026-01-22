@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { siteMetadata } from "@/src/lib/siteMetadata";
 import styles from "./Footer.module.css";
 
@@ -10,7 +11,15 @@ export default function Footer() {
       <div className={styles.container}>
         <div className={styles.footerContent}>
           <div className={styles.footerSection}>
-            <h3 className={styles.footerTitle}>GlowFash</h3>
+            <Link href="/" className={styles.logo}>
+              <Image
+                src="/assets/images/logo.png"
+                alt="GlowFash"
+                width={200}
+                height={80}
+                className={styles.logoImage}
+              />
+            </Link>
             <p className={styles.footerDescription}>
               Your destination for the latest fashion and jewelry trends from USA and UAE.
               Discover timeless elegance and modern style.

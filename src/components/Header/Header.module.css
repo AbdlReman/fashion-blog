@@ -9,24 +9,31 @@
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1.5rem 2rem;
+  padding: 0.75rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .logo {
   text-decoration: none;
   color: inherit;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s;
 }
 
-.logo h1 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #1a1a1a;
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logoImage {
+  height: auto;
+  width: auto;
+  max-height: 80px;
+  object-fit: contain;
 }
 
 .nav {
@@ -49,16 +56,16 @@
 
 @media (max-width: 768px) {
   .container {
-    padding: 1rem 1.5rem;
+    padding: 0.5rem 1rem;
     flex-direction: column;
     align-items: flex-start;
   }
 
   .nav {
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
-  .logo h1 {
-    font-size: 1.25rem;
+  .logoImage {
+    max-height: 60px;
   }
 }

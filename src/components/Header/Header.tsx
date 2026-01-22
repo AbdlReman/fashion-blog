@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -6,7 +7,14 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.container}>
         <Link href="/" className={styles.logo}>
-          <h1>GlowFash</h1>
+          <Image
+            src="/assets/images/logoblack.png"
+            alt="GlowFash"
+            width={200}
+            height={80}
+            className={styles.logoImage}
+            priority
+          />
         </Link>
         <nav className={styles.nav}>
           <Link href="/" className={styles.navLink}>
