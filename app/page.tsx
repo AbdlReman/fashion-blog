@@ -272,9 +272,32 @@ export default async function Home() {
             <div>
               <h2 className={styles.magroMainTitle}>Most Popular Posts</h2>
               <div className={styles.magroMainGrid}>
-                {(mainGridPosts.length ? mainGridPosts : posts.slice(6, 21)).map((p) => (
-                  <PostCard key={p.slug} post={p} />
-                ))}
+                {posts.slice(0, 15).map((p) => {
+                  const postUrl = `${basePath}/${p.slug}`;
+                  return (
+                    <article key={p.slug} className={styles.magroPopularCard}>
+                      <Link href={postUrl} className={styles.magroPopularImageLink}>
+                        <div className={styles.magroPopularImageContainer}>
+                          <Image
+                            src={p.coverImageUrl}
+                            alt={p.title}
+                            fill
+                            className={styles.magroPopularImage}
+                            sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                          />
+                        </div>
+                      </Link>
+                      <div className={styles.magroPopularContent}>
+                        <Link href={postUrl} className={styles.magroPopularTitleLink}>
+                          <h3 className={styles.magroPopularTitle}>{p.title}</h3>
+                        </Link>
+                        <Link href={postUrl} className={styles.magroPopularReadMore}>
+                          Read More →
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
               <div className={styles.viewAllLink} style={{ marginTop: "1.5rem" }}>
                 <Link href={basePath} className={styles.viewAllButton}>
