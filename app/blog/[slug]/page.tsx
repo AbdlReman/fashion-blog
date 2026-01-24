@@ -7,7 +7,7 @@ import Header from "@/src/components/Header/Header";
 import Footer from "@/src/components/Footer/Footer";
 import TagList from "@/src/components/TagList/TagList";
 import BlogSidebar from "@/src/components/BlogSidebar/BlogSidebar";
-import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
+import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl, getAlternateLanguageUrls } from "@/src/lib/siteMetadata";
 import styles from "./page.module.css";
 
 interface PageProps {
@@ -15,7 +15,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const slugs = await getAllSlugs();
+  const slugs = await getAllSlugs("en");
   return slugs.map((slug) => ({
     slug,
   }));
@@ -35,6 +35,7 @@ export async function generateMetadata({
 
   const canonicalUrl = getAbsoluteUrl(`/blog/${slug}`);
   const imageUrl = getAbsoluteImageUrl(post.coverImageUrl);
+  const alternateUrls = getAlternateLanguageUrls(slug);
 
   return {
     title: post.seoTitle,
@@ -47,6 +48,7 @@ export async function generateMetadata({
     robots: "index, follow",
     alternates: {
       canonical: canonicalUrl,
+      languages: alternateUrls,
     },
     openGraph: {
       type: "article",
@@ -74,8 +76,8 @@ export async function generateMetadata({
 
 export default async function BlogPost({ params }: PageProps) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
-  const allPosts = await getAllPosts();
+  const post = await getPostBySlug(slug, "en");
+  const allPosts = await getAllPosts("en");
 
   if (!post) {
     notFound();

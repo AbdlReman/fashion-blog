@@ -16,6 +16,12 @@ export const metadata: Metadata = {
   robots: "index, follow",
   alternates: {
     canonical: getAbsoluteUrl("/"),
+    languages: {
+      en: getAbsoluteUrl("/"),
+      es: getAbsoluteUrl("/es"),
+      ar: getAbsoluteUrl("/ar"),
+      "x-default": getAbsoluteUrl("/"),
+    },
   },
   openGraph: {
     type: "website",

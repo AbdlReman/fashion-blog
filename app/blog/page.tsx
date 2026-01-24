@@ -4,6 +4,13 @@ import Header from "@/src/components/Header/Header";
 import Footer from "@/src/components/Footer/Footer";
 import PostCard from "@/src/components/PostCard/PostCard";
 import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/siteMetadata";
+
+const getAlternateLanguageUrls = () => ({
+  en: getAbsoluteUrl("/blog"),
+  es: getAbsoluteUrl("/es/blog"),
+  ar: getAbsoluteUrl("/ar/blog"),
+  "x-default": getAbsoluteUrl("/blog"),
+});
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -13,6 +20,7 @@ export const metadata: Metadata = {
   robots: "index, follow",
   alternates: {
     canonical: getAbsoluteUrl("/blog"),
+    languages: getAlternateLanguageUrls(),
   },
   openGraph: {
     type: "website",

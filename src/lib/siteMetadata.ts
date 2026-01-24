@@ -42,3 +42,17 @@ export function getAbsoluteImageUrl(imagePath: string): string {
   const cleanPath = imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
   return `${baseUrl}${cleanPath}`;
 }
+
+/**
+ * Gets alternate language URLs for hreflang tags
+ * @param slug Post slug
+ * @returns Object with language codes as keys and URLs as values
+ */
+export function getAlternateLanguageUrls(slug: string): Record<string, string> {
+  return {
+    en: getAbsoluteUrl(`/blog/${slug}`),
+    es: getAbsoluteUrl(`/es/blog/${slug}`),
+    ar: getAbsoluteUrl(`/ar/blog/${slug}`),
+    "x-default": getAbsoluteUrl(`/blog/${slug}`),
+  };
+}

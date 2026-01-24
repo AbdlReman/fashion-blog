@@ -60,6 +60,12 @@ export async function generateMetadata({
     robots: "index, follow",
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        en: getAbsoluteUrl(`/category/${category}`),
+        es: getAbsoluteUrl(`/es/category/${category}`),
+        ar: getAbsoluteUrl(`/ar/category/${category}`),
+        "x-default": getAbsoluteUrl(`/category/${category}`),
+      },
     },
     openGraph: {
       type: "website",
@@ -101,7 +107,7 @@ export default async function CategoryPage({ params }: PageProps) {
     notFound();
   }
 
-  const posts = await getPostsByCategory(categoryNormalized as Category);
+  const posts = await getPostsByCategory(categoryNormalized as Category, "en");
 
   return (
     <>

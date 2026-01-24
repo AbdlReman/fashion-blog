@@ -17,6 +17,13 @@
   gap: 1rem;
 }
 
+.navContainer {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
 .logo {
   text-decoration: none;
   color: inherit;

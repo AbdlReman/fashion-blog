@@ -136,6 +136,13 @@
   padding-left: 2rem;
 }
 
+/* RTL support for Arabic */
+[dir="rtl"] .content :global(ul),
+[dir="rtl"] .content :global(ol) {
+  padding-left: 0;
+  padding-right: 2rem;
+}
+
 .content :global(li) {
   margin: 0.5rem 0;
 }

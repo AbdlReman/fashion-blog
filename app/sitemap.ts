@@ -3,7 +3,9 @@ import { getAllPosts, getAllCategories } from "@/src/lib/posts";
 import { siteMetadata, getAbsoluteUrl } from "@/src/lib/siteMetadata";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await getAllPosts();
+  const postsEn = await getAllPosts("en");
+  const postsEs = await getAllPosts("es");
+  const postsAr = await getAllPosts("ar");
   const categories = getAllCategories();
 
   // Home page
@@ -20,6 +22,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.9,
     },
+    {
+      url: getAbsoluteUrl("/es/blog"),
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: getAbsoluteUrl("/ar/blog"),
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
   ];
 
   // Category pages
@@ -32,10 +46,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   });
 
-  // Blog post pages
-  posts.forEach((post) => {
+  // English blog post pages
+  postsEn.forEach((post) => {
     routes.push({
       url: getAbsoluteUrl(`/blog/${post.slug}`),
+      lastModified: new Date(post.date),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  });
+
+  // Spanish blog post pages
+  postsEs.forEach((post) => {
+    routes.push({
+      url: getAbsoluteUrl(`/es/blog/${post.slug}`),
+      lastModified: new Date(post.date),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  });
+
+  // Arabic blog post pages
+  postsAr.forEach((post) => {
+    routes.push({
+      url: getAbsoluteUrl(`/ar/blog/${post.slug}`),
       lastModified: new Date(post.date),
       changeFrequency: "monthly",
       priority: 0.7,

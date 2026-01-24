@@ -1,7 +1,10 @@
-import { Post, Category } from "@/src/types/post";
+import { Post, Category, Language } from "@/src/types/post";
 
 // Valid categories
 export const CATEGORIES: readonly Category[] = ["USA Fashion", "UAE Fashion", "Fashion"] as const;
+
+// Supported languages
+export const LANGUAGES: readonly Language[] = ["en", "es", "ar"] as const;
 
 /**
  * Validates if a string is a valid category
@@ -12,9 +15,10 @@ export function isValidCategory(category: string): category is Category {
 
 /**
  * Gets all posts sorted by newest first
+ * @param lang Optional language filter. If not provided, returns all posts (defaults to "en" for backward compatibility)
  */
-export async function getAllPosts(): Promise<Post[]> {
-  const posts = await getPostsData();
+export async function getAllPosts(lang?: Language): Promise<Post[]> {
+  const posts = await getPostsData(lang);
   return posts.sort((a, b) => {
     const dateA = new Date(a.date).getTime();
     const dateB = new Date(b.date).getTime();
@@ -24,26 +28,61 @@ export async function getAllPosts(): Promise<Post[]> {
 
 /**
  * Gets a post by slug
+ * @param slug Post slug
+ * @param lang Optional language filter. If not provided, defaults to "en" for backward compatibility
  */
-export async function getPostBySlug(slug: string): Promise<Post | undefined> {
-  const posts = await getPostsData();
+export async function getPostBySlug(slug: string, lang?: Language): Promise<Post | undefined> {
+  const posts = await getPostsData(lang);
   return posts.find((post) => post.slug === slug);
 }
 
 /**
  * Gets all posts for a specific category
+ * @param category Category name
+ * @param lang Optional language filter. If not provided, defaults to "en"
  */
-export async function getPostsByCategory(category: Category): Promise<Post[]> {
-  const posts = await getAllPosts();
+export async function getPostsByCategory(category: Category, lang?: Language): Promise<Post[]> {
+  const posts = await getAllPosts(lang);
   return posts.filter((post) => post.category === category);
 }
 
 /**
  * Gets all unique slugs for static generation
+ * @param lang Optional language filter. If not provided, defaults to "en"
  */
-export async function getAllSlugs(): Promise<string[]> {
-  const posts = await getPostsData();
+export async function getAllSlugs(lang?: Language): Promise<string[]> {
+  const posts = await getPostsData(lang);
   return posts.map((post) => post.slug);
+}
+
+/**
+ * Gets a post by slug in any language (for finding alternate language versions)
+ * @param slug Post slug
+ */
+export async function getPostBySlugAnyLanguage(slug: string): Promise<Post | undefined> {
+  // Try all languages
+  for (const lang of LANGUAGES) {
+    const posts = await getPostsData(lang);
+    const post = posts.find((post) => post.slug === slug);
+    if (post) return post;
+  }
+  return undefined;
+}
+
+/**
+ * Gets all posts with the same base slug across all languages (for hreflang)
+ * @param slug Post slug
+ */
+export async function getPostAlternates(slug: string): Promise<Partial<Record<Language, Post>>> {
+  const alternates: Partial<Record<Language, Post>> = {};
+  for (const lang of LANGUAGES) {
+    const posts = await getPostsData(lang);
+    const post = posts.find((post) => post.slug === slug);
+    if (post) {
+      alternates[lang] = post;
+    }
+  }
+  return alternates;
 }
 
 /**
@@ -55,10 +94,21 @@ export function getAllCategories(): Category[] {
 
 /**
  * Safely parses and validates posts JSON data
+ * @param lang Optional language. If not provided, defaults to "en"
  */
-async function getPostsData(): Promise<Post[]> {
+async function getPostsData(lang: Language = "en"): Promise<Post[]> {
   try {
-    const postsModule = await import("@/src/data/posts.json");
+    // Determine which JSON file to load based on language
+    let postsModule;
+    if (lang === "es") {
+      postsModule = await import("@/src/data/posts.es.json");
+    } else if (lang === "ar") {
+      postsModule = await import("@/src/data/posts.ar.json");
+    } else {
+      // Default to English
+      postsModule = await import("@/src/data/posts.json");
+    }
+    
     const posts = (postsModule.default || postsModule) as unknown;
 
     if (!Array.isArray(posts)) {
@@ -116,10 +166,15 @@ async function getPostsData(): Promise<Post[]> {
         coverImageUrl: p.coverImageUrl,
         seoTitle: p.seoTitle,
         seoDescription: p.seoDescription,
+        lang: lang, // Set the language from the file
       } as Post;
     });
   } catch (error) {
-    console.error("Error loading posts data:", error);
+    console.error(`Error loading posts data for language ${lang}:`, error);
+    // If language-specific file doesn't exist, return empty array
+    if (lang !== "en") {
+      return [];
+    }
     throw error;
   }
 }

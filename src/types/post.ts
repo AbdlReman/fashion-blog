@@ -1,4 +1,5 @@
 export type Category = "USA Fashion" | "UAE Fashion" | "Fashion";
+export type Language = "en" | "es" | "ar";
 
 export interface Post {
   slug: string;
@@ -11,4 +12,5 @@ export interface Post {
   coverImageUrl: string;
   seoTitle: string;
   seoDescription: string;
+  lang?: Language; // Optional, defaults to "en" for backward compatibility
 }

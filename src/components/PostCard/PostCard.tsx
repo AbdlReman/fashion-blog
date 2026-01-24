@@ -9,10 +9,18 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   const categoryClass = styles[`category${post.category}`] || styles.categoryDefault;
+  
+  // Determine the base path based on language
+  const lang = post.lang || "en";
+  const basePath = lang === "en" ? "/blog" : `/${lang}/blog`;
+  const postUrl = `${basePath}/${post.slug}`;
+  
+  // Determine locale for date formatting
+  const dateLocale = lang === "es" ? "es-ES" : lang === "ar" ? "ar-AE" : "en-US";
 
   return (
     <article className={styles.card}>
-      <Link href={`/blog/${post.slug}`} className={styles.imageLink}>
+      <Link href={postUrl} className={styles.imageLink}>
         <div className={styles.imageContainer}>
           <Image
             src={post.coverImageUrl}
@@ -30,20 +38,20 @@ export default function PostCard({ post }: PostCardProps) {
             {post.category}
           </span>
           <time dateTime={post.date} className={styles.date}>
-            {new Date(post.date).toLocaleDateString("en-US", {
+            {new Date(post.date).toLocaleDateString(dateLocale, {
               year: "numeric",
               month: "short",
               day: "numeric",
             })}
           </time>
         </div>
-        <Link href={`/blog/${post.slug}`} className={styles.titleLink}>
+        <Link href={postUrl} className={styles.titleLink}>
           <h2 className={styles.title}>{post.title}</h2>
         </Link>
         <p className={styles.excerpt}>{post.excerpt}</p>
         <div className={styles.footer}>
-          <Link href={`/blog/${post.slug}`} className={styles.readMore}>
-            Read More →
+          <Link href={postUrl} className={styles.readMore}>
+            {lang === "es" ? "Leer más →" : lang === "ar" ? "اقرأ المزيد ←" : "Read More →"}
           </Link>
         </div>
       </div>
