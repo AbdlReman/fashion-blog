@@ -275,7 +275,7 @@ export default async function HomeAr() {
             <div>
               <h2 className={styles.magroMainTitle}>{arTranslations["Most Popular Posts"]}</h2>
               <div className={styles.magroMainGrid}>
-                {posts.slice(0, 15).map((p) => {
+                {posts.slice(0, 21).map((p) => {
                   const postUrl = `${basePath}/${p.slug}`;
                   return (
                     <article key={p.slug} className={styles.magroPopularCard}>
