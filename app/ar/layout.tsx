@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Tajawal } from "next/font/google";
 import Script from "next/script";
 import "../globals.css";
 import { siteMetadata, getAbsoluteUrl } from "@/src/lib/siteMetadata";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const tajawal = Tajawal({
+  variable: "--font-tajawal",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -71,7 +67,7 @@ export default function ArabicLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className={`${tajawal.variable} font-arabic`}>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-4W47MPSXKH"
           strategy="afterInteractive"

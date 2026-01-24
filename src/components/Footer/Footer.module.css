@@ -138,3 +138,15 @@
     max-height: 60px;
   }
 }
+
+[dir="rtl"] .footerSection {
+  text-align: right;
+}
+
+[dir="rtl"] .footerLinks {
+  align-items: flex-start;
+}
+
+[dir="rtl"] .footerBottom {
+  flex-direction: row-reverse;
+}

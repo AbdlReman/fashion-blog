@@ -193,6 +193,10 @@
   transform: translateX(2px);
 }
 
+[dir="rtl"] .readMore:hover::after {
+  transform: translateX(-2px);
+}
+
 @media (max-width: 768px) {
   .content {
     padding: 1.5rem;

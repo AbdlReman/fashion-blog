@@ -1,3 +1,4 @@
+/* Design tokens – professional accent */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -15,12 +16,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-top: 3rem;
 }
 
 .heroImage {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
@@ -32,14 +33,13 @@
 
 .heroOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(
     135deg,
-    rgba(0, 0, 0, 0.6) 0%,
-    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0.35) 50%,
     rgba(0, 0, 0, 0.6) 100%
   );
   z-index: 2;
@@ -58,18 +58,19 @@
   font-size: 4rem;
   font-weight: 700;
   margin: 0 0 1.5rem 0;
-  line-height: 1.2;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
 }
 
 .heroSubtitle {
   font-size: 1.5rem;
   margin: 0 0 2.5rem 0;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: 680px;
+  margin-inline: auto;
   line-height: 1.6;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  opacity: 0.95;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
 }
 
 .heroButtons {
@@ -82,21 +83,22 @@
 .heroButtonPrimary {
   display: inline-block;
   padding: 1rem 2.5rem;
-  background: #1a1a1a;
+  background: #b91c1c;
   color: white;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1.125rem;
   transition: all 0.3s ease;
-  border: 2px solid #1a1a1a;
+  border: 2px solid #b91c1c;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35);
 }
 
 .heroButtonPrimary:hover {
-  background: transparent;
+  background: #991b1b;
+  border-color: #991b1b;
   color: white;
-  border-color: white;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.4);
 }
 
 .heroButtonSecondary {
@@ -104,7 +106,7 @@
   padding: 1rem 2.5rem;
   background: transparent;
   color: white;
-  border: 2px solid white;
+  border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 50px;
   font-weight: 600;
   font-size: 1.125rem;
@@ -115,24 +117,24 @@
   background: white;
   color: #1a1a1a;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.25);
 }
 
 /* Section Styles */
 .featuredSection,
 .postsSection {
-  padding: 5rem 0;
-  background: #fafafa;
+  padding: 3rem 0;
+  background: #ffffff;
 }
 
 .categorySection {
-  padding: 5rem 0;
-  background: white;
+  padding: 3rem 0;
+  background: #ffffff;
 }
 
 .gallerySection {
-  padding: 5rem 0;
-  background: #fafafa;
+  padding: 3rem 0;
+  background: #ffffff;
 }
 
 .sectionHeader {
@@ -144,16 +146,18 @@
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0 0 1rem 0;
-  color: #1a1a1a;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .sectionDescription {
   font-size: 1.125rem;
-  color: #666;
+  color: #64748b;
   margin: 0;
   max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
+  line-height: 1.6;
 }
 
 /* Featured Posts */
@@ -170,19 +174,22 @@
 }
 
 .viewAllButton {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.875rem 2rem;
-  background: #1a1a1a;
+  background: #b91c1c;
   color: white;
   border-radius: 50px;
   font-weight: 600;
   transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(185, 28, 28, 0.25);
 }
 
 .viewAllButton:hover {
-  background: #333;
+  background: #991b1b;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgba(185, 28, 28, 0.35);
 }
 
 /* Category Showcase */
@@ -197,17 +204,19 @@
   border-radius: 16px;
   overflow: hidden;
   background: white;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   color: inherit;
   display: flex;
   flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .categoryCard:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: transparent;
 }
 
 .categoryImageContainer {
@@ -219,20 +228,19 @@
 
 .categoryImage {
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .categoryCard:hover .categoryImage {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .categoryOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.35) 100%);
   z-index: 1;
 }
 
@@ -246,12 +254,13 @@
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
-  color: #1a1a1a;
+  color: #0f172a;
+  letter-spacing: -0.01em;
 }
 
 .categoryDescription {
   font-size: 1rem;
-  color: #666;
+  color: #64748b;
   margin: 0;
   line-height: 1.6;
 }
@@ -286,7 +295,7 @@
 /* CTA Section */
 .ctaSection {
   padding: 5rem 0;
-  background: white;
+  background: #ffffff;
 }
 
 .ctaContainer {
@@ -298,8 +307,9 @@
   gap: 0;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   min-height: 500px;
+  background: #ffffff;
 }
 
 .ctaImageContainer {
@@ -307,6 +317,7 @@
   width: 100%;
   height: 100%;
   min-height: 500px;
+  order: 1;
 }
 
 .ctaImage {
@@ -315,11 +326,10 @@
 
 .ctaOverlay {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 100%);
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
   z-index: 1;
 }
 
@@ -328,41 +338,48 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #1a1a1a;
-  color: white;
+  background: #ffffff;
+  color: #1a1a1a;
   z-index: 2;
+  order: 2;
+  text-align: start;
 }
 
 .ctaTitle {
   font-size: 2.5rem;
   font-weight: 700;
   margin: 0 0 1.5rem 0;
-  color: white;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .ctaDescription {
   font-size: 1.125rem;
   line-height: 1.8;
-  color: rgba(255, 255, 255, 0.9);
+  color: #64748b;
   margin: 0 0 2rem 0;
 }
 
 .ctaButton {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 1rem 2rem;
-  background: white;
-  color: #1a1a1a;
+  background: #b91c1c;
+  color: white;
   border-radius: 50px;
   font-weight: 600;
   font-size: 1.125rem;
   transition: all 0.3s ease;
   width: fit-content;
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.4);
 }
 
 .ctaButton:hover {
-  background: #f0f0f0;
+  background: #991b1b;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 6px 20px rgba(185, 28, 28, 0.5);
 }
 
 /* Posts Grid */
@@ -485,4 +502,474 @@
   .sectionTitle {
     font-size: 1.75rem;
   }
+}
+
+/* RTL (Arabic) – mirror layout, keep typography crisp */
+[dir="rtl"] .sectionHeader {
+  text-align: center;
+}
+
+[dir="rtl"] .ctaContent {
+  text-align: right;
+}
+
+[dir="rtl"] .ctaContainer {
+  direction: rtl;
+}
+
+[dir="rtl"] .ctaImageContainer {
+  order: 2;
+}
+
+[dir="rtl"] .ctaContent {
+  order: 1;
+}
+
+@media (max-width: 1024px) {
+  [dir="rtl"] .ctaContainer {
+    direction: ltr;
+  }
+  [dir="rtl"] .ctaImageContainer {
+    order: 1;
+  }
+
+  [dir="rtl"] .ctaContent {
+    order: 2;
+    text-align: center;
+  }
+}
+
+/* ========== Magro layout ========== */
+
+.magroTopOfWeek {
+  padding: 3rem 0;
+  background: #ffffff;
+}
+
+.magroTopOfWeekTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem 0;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.magroTopOfWeekGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.magroTopOfWeekLarge {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+  text-decoration: none;
+  color: inherit;
+  min-height: 280px;
+}
+
+.magroTopOfWeekLarge:hover .magroTopOfWeekLargeImg {
+  transform: scale(1.05);
+}
+
+.magroTopOfWeekLargeImage {
+  position: relative;
+  min-height: 200px;
+  aspect-ratio: 4/3;
+}
+
+.magroTopOfWeekLargeImg {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.magroTopOfWeekLargeContent {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.magroTopOfWeekLargeCategory {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}
+
+.magroTopOfWeekLargeTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 0.5rem 0;
+  color: #1a1a1a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.magroTopOfWeekSmallGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.magroTopOfWeekSmall {
+  display: flex;
+  gap: 1rem;
+  text-decoration: none;
+  color: inherit;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.magroTopOfWeekSmall:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.magroTopOfWeekSmallImage {
+  position: relative;
+  width: 100px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.magroTopOfWeekSmallImg {
+  object-fit: cover;
+}
+
+.magroTopOfWeekSmallContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.magroTopOfWeekSmallCategory {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #b91c1c;
+  margin-bottom: 0.25rem;
+}
+
+.magroTopOfWeekSmallTitle {
+  font-size: 0.938rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  color: #1a1a1a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.magroPromoBanner {
+  display: block;
+  padding: 1rem 1.5rem;
+  background: #b91c1c;
+  color: white;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.magroPromoBanner:hover {
+  background: #991b1b;
+  color: white;
+}
+
+/* Lifestyle */
+.magroLifestyle {
+  padding: 3rem 0;
+  background: #ffffff;
+}
+
+.magroLifestyleTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem 0;
+  color: #1a1a1a;
+}
+
+.magroLifestyleCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.magroLifestyleCard {
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+  font-size: 1.125rem;
+  transition: transform 0.2s;
+  min-height: 120px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.magroLifestyleCard:hover {
+  transform: translateY(-4px);
+}
+
+.magroLifestyleCardYellow { background: linear-gradient(135deg, #fef08a 0%, #fde047 100%); color: #854d0e; }
+.magroLifestyleCardPurple { background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%); color: #6b21a8; }
+.magroLifestyleCardOrange { background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%); color: #9a3412; }
+
+.magroLifestyleBanner {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  min-height: 320px;
+  height: 320px;
+  display: block;
+  text-decoration: none;
+  color: #fff;
+}
+
+.magroLifestyleBannerImg {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.magroLifestyleBanner:hover .magroLifestyleBannerImg {
+  transform: scale(1.04);
+}
+
+.magroLifestyleBannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.magroLifestyleBannerContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem;
+  z-index: 2;
+}
+
+.magroLifestyleBannerCategory {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}
+
+.magroLifestyleBannerTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.magroLifestyleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Dark feature block (Choker-style) */
+.magroDarkFeature {
+  padding: 2.5rem 0;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.magroDarkFeatureGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  min-height: 320px;
+}
+
+.magroDarkFeatureCategory {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #b91c1c;
+  margin-bottom: 0.75rem;
+}
+
+.magroDarkFeatureTitle {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.02em;
+}
+
+.magroDarkFeatureExcerpt {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.85);
+  margin: 0 0 1.5rem 0;
+}
+
+.magroDarkFeatureBtn {
+  display: inline-block;
+  padding: 0.875rem 1.75rem;
+  background: #b91c1c;
+  color: white;
+  font-weight: 600;
+  font-size: 0.938rem;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.magroDarkFeatureBtn:hover {
+  background: #991b1b;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.magroDarkFeatureImgWrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+  height: 320px;
+  aspect-ratio: auto;
+}
+
+.magroDarkFeatureImg {
+  object-fit: cover;
+}
+
+/* Main + Sidebar */
+.magroMainSidebar {
+  padding: 3rem 0;
+  background: #ffffff;
+}
+
+.magroMainSidebarGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+}
+
+.magroMainTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 1.5rem 0;
+  color: #1a1a1a;
+}
+
+.magroMainGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Dark columns */
+.magroDarkColumns {
+  padding: 4rem 0;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.magroDarkColumnsInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.magroDarkColTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  color: #fff;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #b91c1c;
+}
+
+.magroDarkColList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.magroDarkColItem {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.magroDarkColItem:last-child { border-bottom: none; }
+
+.magroDarkColLink {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.938rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+}
+
+.magroDarkColLink:hover {
+  color: #b91c1c;
+}
+
+.magroDarkColCategory {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #b91c1c;
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 1024px) {
+  .magroTopOfWeekGrid { grid-template-columns: 1fr; }
+  .magroTopOfWeekLarge { grid-template-columns: 1fr; }
+  .magroLifestyleCards { grid-template-columns: 1fr; }
+  .magroLifestyleGrid { grid-template-columns: 1fr; }
+  .magroDarkFeatureGrid { grid-template-columns: 1fr; }
+  .magroDarkFeatureImgWrap { height: 300px; }
+  .magroMainSidebarGrid { grid-template-columns: 1fr; }
+  .magroMainGrid { grid-template-columns: repeat(2, 1fr); }
+  .magroDarkColumnsInner { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .magroMainGrid { grid-template-columns: 1fr; }
+  .magroDarkColumnsInner { grid-template-columns: 1fr; }
+  .magroDarkFeatureImgWrap { height: 250px; }
 }

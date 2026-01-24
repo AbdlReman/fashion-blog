@@ -1,0 +1,234 @@
+.hero {
+  background: #fff;
+  padding: 2rem 0 2rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1rem;
+  min-height: 480px;
+}
+
+.feature {
+  position: relative;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+}
+
+.featureImage {
+  position: absolute;
+  inset: 0;
+}
+
+.featureImg {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.feature:hover .featureImg {
+  transform: scale(1.04);
+}
+
+.featureOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.2) 50%,
+    transparent 100%
+  );
+}
+
+.featureContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem;
+  z-index: 1;
+}
+
+.featureCategory {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}
+
+.featureTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 0.5rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.featureByline {
+  font-size: 0.813rem;
+  opacity: 0.9;
+  margin: 0 0 0.5rem 0;
+}
+
+.featureReadMore {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1rem;
+}
+
+.gridCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  background: #f5f5f5;
+}
+
+.gridCardImage {
+  position: relative;
+  width: 100%;
+  padding-top: 65%;
+  overflow: hidden;
+}
+
+.gridCardImg {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gridCard:hover .gridCardImg {
+  transform: scale(1.06);
+}
+
+.gridCardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gridCard:hover .gridCardOverlay {
+  opacity: 1;
+}
+
+.gridCardContent {
+  padding: 1rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.gridCardCategory {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #b91c1c;
+}
+
+.gridCardTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  color: #1a1a1a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gridCardByline {
+  font-size: 0.75rem;
+  color: #666;
+  margin: 0;
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .featureTitle {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 0 0 1.5rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .heroGrid {
+    gap: 0.75rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .featureContent {
+    padding: 1.5rem 1rem;
+  }
+
+  .featureTitle {
+    font-size: 1.25rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .gridCardContent {
+    padding: 0.75rem;
+  }
+
+  .gridCardTitle {
+    font-size: 0.938rem;
+  }
+}
+
+[dir="rtl"] .featureContent {
+  text-align: right;
+}
+
+[dir="rtl"] .gridCardContent {
+  text-align: right;
+}

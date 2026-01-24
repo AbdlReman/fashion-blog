@@ -1,8 +1,8 @@
 .header {
+  background: #ffffff;
   border-bottom: 1px solid #e5e5e5;
-  background: white;
   position: sticky;
-  top: 0;
+  top: 38px;
   z-index: 100;
 }
 
@@ -39,7 +39,7 @@
 .logoImage {
   height: auto;
   width: auto;
-  max-height: 80px;
+  max-height: 48px;
   object-fit: contain;
 }
 
@@ -58,7 +58,7 @@
 }
 
 .navLink:hover {
-  color: #1a1a1a;
+  color: #b91c1c;
 }
 
 @media (max-width: 768px) {
@@ -73,6 +73,6 @@
   }
 
   .logoImage {
-    max-height: 60px;
+    max-height: 40px;
   }
 }
