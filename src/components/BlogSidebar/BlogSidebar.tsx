@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Post, Category, Language } from "@/src/types/post";
 import { CATEGORIES } from "@/src/lib/posts";
+import { getCategoryLabel } from "@/src/lib/categoryTranslations";
 import styles from "./BlogSidebar.module.css";
 
 const TRANSLATIONS = {
@@ -15,11 +16,6 @@ const TRANSLATIONS = {
     foundResults: (n: number) => `Found ${n} result${n !== 1 ? "s" : ""}`,
     categories: "Categories",
     latestPosts: "Latest Posts",
-    categoryNames: {
-      "USA Fashion": "USA Fashion",
-      "UAE Fashion": "UAE Fashion",
-      Fashion: "Fashion",
-    },
   },
   es: {
     search: "Buscar",
@@ -28,11 +24,6 @@ const TRANSLATIONS = {
     foundResults: (n: number) => (n === 1 ? "1 resultado encontrado" : `${n} resultados encontrados`),
     categories: "Categorías",
     latestPosts: "Últimos artículos",
-    categoryNames: {
-      "USA Fashion": "Moda USA",
-      "UAE Fashion": "Moda UAE",
-      Fashion: "Moda",
-    },
   },
   ar: {
     search: "بحث",
@@ -41,11 +32,6 @@ const TRANSLATIONS = {
     foundResults: (n: number) => n === 1 ? "نتيجة واحدة" : `${n} نتائج`,
     categories: "التصنيفات",
     latestPosts: "أحدث المقالات",
-    categoryNames: {
-      "USA Fashion": "موضة الولايات المتحدة",
-      "UAE Fashion": "موضة الإمارات",
-      Fashion: "موضة",
-    },
   },
 } as const;
 
@@ -144,7 +130,7 @@ export default function BlogSidebar({ allPosts, lang = "en" }: BlogSidebarProps)
                   href={`${categoryBase}/${slug}`}
                   className={styles.categoryItem}
                 >
-                  <span className={styles.categoryName}>{t.categoryNames[category]}</span>
+                  <span className={styles.categoryName}>{getCategoryLabel(category, lang)}</span>
                   <span className={styles.categoryCount}>({count})</span>
                 </Link>
               </li>

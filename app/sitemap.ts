@@ -36,10 +36,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Category pages
+  // Category pages (en, es, ar)
+  const categorySlug = (c: string) => c.toLowerCase().replace(/\s+/g, "-");
   categories.forEach((category) => {
+    const slug = categorySlug(category);
     routes.push({
-      url: getAbsoluteUrl(`/category/${category.toLowerCase()}`),
+      url: getAbsoluteUrl(`/category/${slug}`),
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+    routes.push({
+      url: getAbsoluteUrl(`/es/category/${slug}`),
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+    routes.push({
+      url: getAbsoluteUrl(`/ar/category/${slug}`),
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,

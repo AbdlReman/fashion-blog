@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { getPostBySlug, getAllSlugs, getAllPosts } from "@/src/lib/posts";
+import { getCategoryLabel } from "@/src/lib/categoryTranslations";
 import Header from "@/src/components/Header/Header";
 import Footer from "@/src/components/Footer/Footer";
 import TagList from "@/src/components/TagList/TagList";
@@ -134,7 +135,7 @@ export default async function BlogPostAr({ params }: PageProps) {
               <div className={styles.header}>
                 <div className={styles.meta}>
                   <span className={`${styles.category} ${categoryClass}`}>
-                    {post.category}
+                    {getCategoryLabel(post.category, "ar")}
                   </span>
                   <time dateTime={post.date} className={styles.date}>
                     {new Date(post.date).toLocaleDateString("ar-AE", {

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Post } from "@/src/types/post";
+import { getCategoryLabel } from "@/src/lib/categoryTranslations";
 import styles from "./PostCard.module.css";
 
 interface PostCardProps {
@@ -14,9 +15,8 @@ export default function PostCard({ post }: PostCardProps) {
   const lang = post.lang || "en";
   const basePath = lang === "en" ? "/blog" : `/${lang}/blog`;
   const postUrl = `${basePath}/${post.slug}`;
-  
-  // Determine locale for date formatting
   const dateLocale = lang === "es" ? "es-ES" : lang === "ar" ? "ar-AE" : "en-US";
+  const categoryLabel = getCategoryLabel(post.category, lang);
 
   return (
     <article className={styles.card}>
@@ -35,7 +35,7 @@ export default function PostCard({ post }: PostCardProps) {
       <div className={styles.content}>
         <div className={styles.meta}>
           <span className={`${styles.category} ${categoryClass}`}>
-            {post.category}
+            {categoryLabel}
           </span>
           <time dateTime={post.date} className={styles.date}>
             {new Date(post.date).toLocaleDateString(dateLocale, {
