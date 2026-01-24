@@ -168,7 +168,7 @@ export default async function BlogPostAr({ params }: PageProps) {
               />
             </div>
             <aside className={styles.sidebarContainer}>
-              <BlogSidebar allPosts={allPosts} />
+              <BlogSidebar allPosts={allPosts} lang="ar" />
             </aside>
           </div>
         </div>
