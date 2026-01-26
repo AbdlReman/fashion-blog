@@ -242,3 +242,157 @@
     padding-top: 56.25%; /* 16:9 on mobile */
   }
 }
+
+/* Hero Variant Styles */
+.heroCard {
+  display: none; /* Hidden by default, shown on mobile */
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  min-height: 400px;
+  background: #000;
+}
+
+.heroImageLink {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.heroImageContainer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroImage {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.heroCard:hover .heroImage {
+  transform: scale(1.04);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.2) 50%,
+    transparent 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem;
+  z-index: 2;
+  color: #fff;
+}
+
+.heroCategory {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+}
+
+.heroTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 0.5rem 0;
+  color: #fff;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.heroByline {
+  font-size: 0.813rem;
+  opacity: 0.9;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Hide regular card on mobile when hero variant is active */
+.regularCardHidden {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .regularCardHidden {
+    display: flex; /* Show regular card on desktop even if heroVariant is true */
+  }
+  
+  .heroCard {
+    display: none; /* Hide hero card on desktop */
+  }
+}
+
+/* Show hero variant on mobile, hide regular card */
+@media (max-width: 768px) {
+  .heroCard {
+    display: block;
+    min-height: 350px;
+  }
+
+  .regularCardHidden {
+    display: none; /* Hide regular card when hero variant is active on mobile */
+  }
+
+  .heroImageLink {
+    min-height: 350px;
+  }
+
+  .heroContent {
+    padding: 1.5rem 1rem;
+  }
+
+  .heroTitle {
+    font-size: 1.25rem;
+    -webkit-line-clamp: 2;
+  }
+
+  .heroCategory {
+    font-size: 0.6875rem;
+    padding: 0.2rem 0.625rem;
+  }
+
+  .heroByline {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroCard {
+    min-height: 320px;
+  }
+
+  .heroImageLink {
+    min-height: 320px;
+  }
+
+  .heroTitle {
+    font-size: 1.125rem;
+  }
+}

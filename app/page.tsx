@@ -100,6 +100,15 @@ export default async function Home() {
       />
       <Header />
       <main>
+        {/* Mobile Hero Posts: First 5 posts in hero style on mobile */}
+        <section className={styles.mobileHeroPosts}>
+          <div className={styles.container}>
+            {posts.slice(0, 5).map((p) => (
+              <PostCard key={p.slug} post={p} heroVariant={true} />
+            ))}
+          </div>
+        </section>
+
         {/* Magro Hero: 1 large + 2x2 grid */}
         {feature && gridPosts.length >= 4 && (
           <MagroHero

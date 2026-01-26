@@ -1120,7 +1120,26 @@
   .magroDarkColumnsInner { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* Mobile Hero Posts Section */
+.mobileHeroPosts {
+  display: none;
+  padding: 1.5rem 0;
+  background: #ffffff;
+}
+
+.mobileHeroPosts .container {
+  max-width: 100%;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 @media (max-width: 768px) {
+  .mobileHeroPosts {
+    display: block;
+  }
+
   .magroMainGrid { grid-template-columns: 1fr; }
   .magroDarkColumnsInner { grid-template-columns: 1fr; }
   .magroDarkFeatureImgWrap { height: 250px; }
