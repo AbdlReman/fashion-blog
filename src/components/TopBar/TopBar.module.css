@@ -39,18 +39,6 @@
 
 @media (max-width: 768px) {
   .topBar {
-    padding: 0.4rem 0;
-  }
-
-  .container {
-    padding: 0 1rem;
-  }
-
-  .date {
-    font-size: 0.75rem;
-  }
-
-  .link {
-    font-size: 0.75rem;
+    display: none;
   }
 }

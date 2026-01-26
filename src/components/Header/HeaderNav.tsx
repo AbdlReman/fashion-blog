@@ -27,7 +27,12 @@ const translations = {
   },
 };
 
-export default function HeaderNav() {
+interface HeaderNavProps {
+  isMobileMenuOpen?: boolean;
+  onCloseMobileMenu?: () => void;
+}
+
+export default function HeaderNav({ isMobileMenuOpen = false, onCloseMobileMenu }: HeaderNavProps) {
   const pathname = usePathname();
 
   // Detect current language from pathname
@@ -56,23 +61,31 @@ export default function HeaderNav() {
   const lang = getCurrentLanguage();
   const t = translations[lang];
 
+  const handleLinkClick = () => {
+    if (onCloseMobileMenu) {
+      onCloseMobileMenu();
+    }
+  };
+
   return (
-    <div className={styles.navContainer}>
+    <div className={`${styles.navContainer} ${isMobileMenuOpen ? styles.navOpen : ""}`}>
       <nav className={styles.nav}>
-        <Link href={getLink("/")} className={styles.navLink}>
+        <Link href={getLink("/")} className={styles.navLink} onClick={handleLinkClick}>
           {t.home}
         </Link>
-        <Link href={getLink("/blog")} className={styles.navLink}>
+        <Link href={getLink("/blog")} className={styles.navLink} onClick={handleLinkClick}>
           {t.blog}
         </Link>
-        <Link href={getLink("/category/fashion")} className={styles.navLink}>
+        <Link href={getLink("/category/fashion")} className={styles.navLink} onClick={handleLinkClick}>
           {t.fashion}
         </Link>
-        <Link href={getLink("/contact")} className={styles.navLink}>
+        <Link href={getLink("/contact")} className={styles.navLink} onClick={handleLinkClick}>
           {t.contact}
         </Link>
       </nav>
-      <LanguageSwitcher />
+      <div className={styles.desktopLanguageSwitcher}>
+        <LanguageSwitcher />
+      </div>
     </div>
   );
 }
