@@ -161,6 +161,21 @@
   color: #1565c0;
 }
 
+.tagsSection {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e5e5e5;
+}
+
+.tagsHeading {
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #888;
+  margin: 0 0 1rem 0;
+}
+
 @media (max-width: 1200px) {
   .layout {
     grid-template-columns: 1fr 340px;

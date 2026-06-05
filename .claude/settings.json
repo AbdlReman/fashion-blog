@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\Hp\\\\Desktop\\\\fashion-blog\\\\src\" -Recurse -File)"
+    ]
+  }
+}

@@ -147,7 +147,6 @@ export default async function BlogPostEs({ params }: PageProps) {
                 </div>
                 <h1 className={styles.title}>{post.title}</h1>
                 <p className={styles.excerpt}>{post.excerpt}</p>
-                <TagList tags={post.tags} />
               </div>
 
               <div className={styles.imageContainer}>
@@ -167,6 +166,10 @@ export default async function BlogPostEs({ params }: PageProps) {
                 className={styles.content}
                 dangerouslySetInnerHTML={{ __html: post.contentHtml }}
               />
+              <div className={styles.tagsSection}>
+                <h3 className={styles.tagsHeading}>Etiquetas</h3>
+                <TagList tags={post.tags} />
+              </div>
             </div>
             <aside className={styles.sidebarContainer}>
               <BlogSidebar allPosts={allPosts} lang="es" />
