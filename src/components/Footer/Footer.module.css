@@ -114,6 +114,25 @@
   color: #fff;
 }
 
+.credit {
+  margin: 0;
+  color: #b0b0b0;
+  font-size: 0.9rem;
+}
+
+.creditLink {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.creditLink:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
 @media (max-width: 768px) {
   .footer {
     padding: 1.5rem 0 0.75rem;
@@ -149,4 +168,10 @@
 
 [dir="rtl"] .footerBottom {
   flex-direction: row-reverse;
+}
+
+@media (max-width: 768px) {
+  [dir="rtl"] .footerBottom {
+    flex-direction: column;
+  }
 }

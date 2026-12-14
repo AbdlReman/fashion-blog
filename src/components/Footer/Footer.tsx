@@ -22,6 +22,7 @@ const translations = {
     contactUs: "Contact Us",
     sendMessage: "Send us a message",
     copyright: "All rights reserved.",
+    designedBy: "Design by",
   },
   es: {
     description:
@@ -37,6 +38,7 @@ const translations = {
     contactUs: "Contáctanos",
     sendMessage: "Envíanos un mensaje",
     copyright: "Todos los derechos reservados.",
+    designedBy: "Diseñado por",
   },
   ar: {
     description:
@@ -52,6 +54,7 @@ const translations = {
     contactUs: "تواصل معنا",
     sendMessage: "أرسل لنا رسالة",
     copyright: "جميع الحقوق محفوظة.",
+    designedBy: "تصميم بواسطة",
   },
 };
 
@@ -168,6 +171,17 @@ export default function Footer() {
           <p className={styles.brand}>
             <a href={siteMetadata.siteUrl} className={styles.brandLink}>
               {siteMetadata.siteUrl.replace(/^https?:\/\//, "")}
+            </a>
+          </p>
+          <p className={styles.credit}>
+            {t.designedBy}{" "}
+            <a
+              href="https://devtyx.com"
+              className={styles.creditLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              DEVTYX
             </a>
           </p>
         </div>
