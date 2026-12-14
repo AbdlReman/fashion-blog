@@ -55,6 +55,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteMetadata.siteUrl,
   },
+  verification: {
+    google: "OBOT3_4h6jFlbwbxGuFva7PvX1bXUilN_vMf1_1JcIs",
+  },
   other: {
     "msvalidate.01": "7E5626243C7C92035CB016FB6353E4BD",
   },
