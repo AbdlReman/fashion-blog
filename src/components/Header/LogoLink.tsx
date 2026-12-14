@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Language } from "@/src/types/post";
+import { siteMetadata } from "@/src/lib/siteMetadata";
 import styles from "./Header.module.css";
 
 export default function LogoLink() {
@@ -27,7 +28,7 @@ export default function LogoLink() {
     <Link href={getHomeLink()} className={styles.logo}>
       <Image
         src="/assets/images/logoblack.png"
-        alt="GlowFash"
+        alt={siteMetadata.siteName}
         width={200}
         height={80}
         className={styles.logoImage}

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_AE",
     url: siteMetadata.siteUrl,
-    siteName: "GlowFash",
+    siteName: siteMetadata.siteName,
     title: siteMetadata.title,
     description: siteMetadata.description,
     images: [
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         url: getAbsoluteUrl(siteMetadata.logo),
         width: 1200,
         height: 630,
-        alt: "GlowFash",
+        alt: siteMetadata.siteName,
       },
     ],
   },

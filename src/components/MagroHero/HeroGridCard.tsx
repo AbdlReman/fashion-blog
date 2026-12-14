@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Post } from "@/src/types/post";
 import { getCategoryLabel } from "@/src/lib/categoryTranslations";
+import { siteMetadata } from "@/src/lib/siteMetadata";
 import styles from "./MagroHero.module.css";
 
 interface HeroGridCardProps {
@@ -34,7 +35,7 @@ export default function HeroGridCard({
         <span className={styles.gridCardCategory}>{categoryLabel}</span>
         <h3 className={styles.gridCardTitle}>{post.title}</h3>
         <p className={styles.gridCardByline}>
-          By GlowFash &middot; {byFormat(new Date(post.date))}
+          By {siteMetadata.siteName} &middot; {byFormat(new Date(post.date))}
         </p>
       </div>
     </Link>

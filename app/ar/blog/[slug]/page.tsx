@@ -105,11 +105,11 @@ export default async function BlogPostAr({ params }: PageProps) {
     },
     author: {
       "@type": "Person",
-      name: "GlowFash",
+      name: siteMetadata.siteName,
     },
     publisher: {
       "@type": "Organization",
-      name: "GlowFash",
+      name: siteMetadata.siteName,
       logo: {
         "@type": "ImageObject",
         url: getAbsoluteImageUrl(siteMetadata.logo),

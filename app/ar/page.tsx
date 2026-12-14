@@ -12,7 +12,7 @@ import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/sit
 import styles from "../page.module.css";
 
 export const metadata: Metadata = {
-  title: "GlowFash | اتجاهات الموضة والمجوهرات من الولايات المتحدة والإمارات",
+  title: `${siteMetadata.siteName} | اتجاهات الموضة والمجوهرات من الولايات المتحدة والإمارات`,
   description: "مدونة الموضة والمجوهرات التي تغطي اتجاهات الولايات المتحدة والإمارات، أدلة التنسيق، أفكار الهدايا وأساسيات المجوهرات الحديثة.",
   keywords: siteMetadata.keywords.split(", "),
   robots: "index, follow",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: getAbsoluteUrl("/ar"),
-    title: "GlowFash | اتجاهات الموضة والمجوهرات من الولايات المتحدة والإمارات",
+    title: `${siteMetadata.siteName} | اتجاهات الموضة والمجوهرات من الولايات المتحدة والإمارات`,
     description: "مدونة الموضة والمجوهرات التي تغطي اتجاهات الولايات المتحدة والإمارات، أدلة التنسيق، أفكار الهدايا وأساسيات المجوهرات الحديثة.",
     locale: "ar_AE",
     images: [
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
         url: getAbsoluteImageUrl(siteMetadata.logo),
         width: 1200,
         height: 630,
-        alt: "GlowFash",
+        alt: siteMetadata.siteName,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GlowFash | اتجاهات الموضة والمجوهرات من الولايات المتحدة والإمارات",
+    title: `${siteMetadata.siteName} | اتجاهات الموضة والمجوهرات من الولايات المتحدة والإمارات`,
     description: "مدونة الموضة والمجوهرات التي تغطي اتجاهات الولايات المتحدة والإمارات، أدلة التنسيق، أفكار الهدايا وأساسيات المجوهرات الحديثة.",
     images: [getAbsoluteImageUrl(siteMetadata.logo)],
   },
@@ -85,7 +85,7 @@ export default async function HomeAr() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "GlowFash",
+    name: siteMetadata.siteName,
     url: siteMetadata.siteUrl,
     logo: getAbsoluteImageUrl(siteMetadata.logo),
     sameAs: [],
@@ -94,7 +94,7 @@ export default async function HomeAr() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "GlowFash",
+    name: siteMetadata.siteName,
     url: siteMetadata.siteUrl,
     inLanguage: "ar-AE",
   };
@@ -149,7 +149,7 @@ export default async function HomeAr() {
                       {topOfWeekLarge.title}
                     </h3>
                     <p style={{ margin: 0, fontSize: "0.813rem", color: "#666" }}>
-                      بقلم GlowFash &middot; {byFormat(new Date(topOfWeekLarge.date))}
+                      بقلم {siteMetadata.siteName} &middot; {byFormat(new Date(topOfWeekLarge.date))}
                     </p>
                   </div>
                 </Link>

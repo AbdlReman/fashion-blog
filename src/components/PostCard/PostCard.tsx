@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Post } from "@/src/types/post";
 import { getCategoryLabel } from "@/src/lib/categoryTranslations";
+import { siteMetadata } from "@/src/lib/siteMetadata";
 import styles from "./PostCard.module.css";
 
 interface PostCardProps {
@@ -47,7 +48,7 @@ export default function PostCard({ post, heroVariant = false }: PostCardProps) {
               <span className={styles.heroCategory}>{categoryLabel}</span>
               <h2 className={styles.heroTitle}>{post.title}</h2>
               <p className={styles.heroByline}>
-                By GlowFash &middot; {byFormat(new Date(post.date), lang)}
+                By {siteMetadata.siteName} &middot; {byFormat(new Date(post.date), lang)}
               </p>
             </div>
           </Link>

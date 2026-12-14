@@ -12,7 +12,7 @@ import { siteMetadata, getAbsoluteUrl, getAbsoluteImageUrl } from "@/src/lib/sit
 import styles from "../page.module.css";
 
 export const metadata: Metadata = {
-  title: "GlowFash | Tendencias de Moda y Joyería USA y UAE",
+  title: `${siteMetadata.siteName} | Tendencias de Moda y Joyería USA y UAE`,
   description: "Blog de moda y joyería que cubre tendencias de USA y UAE, guías de estilo, ideas de regalos y esenciales de joyería moderna.",
   keywords: siteMetadata.keywords.split(", "),
   robots: "index, follow",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: getAbsoluteUrl("/es"),
-    title: "GlowFash | Tendencias de Moda y Joyería USA y UAE",
+    title: `${siteMetadata.siteName} | Tendencias de Moda y Joyería USA y UAE`,
     description: "Blog de moda y joyería que cubre tendencias de USA y UAE, guías de estilo, ideas de regalos y esenciales de joyería moderna.",
     locale: "es_ES",
     images: [
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
         url: getAbsoluteImageUrl(siteMetadata.logo),
         width: 1200,
         height: 630,
-        alt: "GlowFash",
+        alt: siteMetadata.siteName,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GlowFash | Tendencias de Moda y Joyería USA y UAE",
+    title: `${siteMetadata.siteName} | Tendencias de Moda y Joyería USA y UAE`,
     description: "Blog de moda y joyería que cubre tendencias de USA y UAE, guías de estilo, ideas de regalos y esenciales de joyería moderna.",
     images: [getAbsoluteImageUrl(siteMetadata.logo)],
   },
@@ -85,7 +85,7 @@ export default async function HomeEs() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "GlowFash",
+    name: siteMetadata.siteName,
     url: siteMetadata.siteUrl,
     logo: getAbsoluteImageUrl(siteMetadata.logo),
     sameAs: [],
@@ -94,7 +94,7 @@ export default async function HomeEs() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "GlowFash",
+    name: siteMetadata.siteName,
     url: siteMetadata.siteUrl,
     inLanguage: "es-ES",
   };
@@ -149,7 +149,7 @@ export default async function HomeEs() {
                       {topOfWeekLarge.title}
                     </h3>
                     <p style={{ margin: 0, fontSize: "0.813rem", color: "#666" }}>
-                      Por GlowFash &middot; {byFormat(new Date(topOfWeekLarge.date))}
+                      Por {siteMetadata.siteName} &middot; {byFormat(new Date(topOfWeekLarge.date))}
                     </p>
                   </div>
                 </Link>

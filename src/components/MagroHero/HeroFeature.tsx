@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Post } from "@/src/types/post";
 import { getCategoryLabel } from "@/src/lib/categoryTranslations";
+import { siteMetadata } from "@/src/lib/siteMetadata";
 import styles from "./MagroHero.module.css";
 
 interface HeroFeatureProps {
@@ -37,7 +38,7 @@ export default function HeroFeature({
         <span className={styles.featureCategory}>{categoryLabel}</span>
         <h2 className={styles.featureTitle}>{post.title}</h2>
         <p className={styles.featureByline}>
-          By GlowFash &middot; {byFormat(new Date(post.date))}
+          By {siteMetadata.siteName} &middot; {byFormat(new Date(post.date))}
         </p>
         <span className={styles.featureReadMore}>{readMore}</span>
       </div>

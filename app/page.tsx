@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: getAbsoluteImageUrl(siteMetadata.logo),
         width: 1200,
         height: 630,
-        alt: "GlowFash",
+        alt: siteMetadata.siteName,
       },
     ],
   },
@@ -73,7 +73,7 @@ export default async function Home() {
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "GlowFash",
+    name: siteMetadata.siteName,
     url: siteMetadata.siteUrl,
     logo: getAbsoluteImageUrl(siteMetadata.logo),
     sameAs: [],
@@ -82,7 +82,7 @@ export default async function Home() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "GlowFash",
+    name: siteMetadata.siteName,
     url: siteMetadata.siteUrl,
   };
 
@@ -147,7 +147,7 @@ export default async function Home() {
                       {topOfWeekLarge.title}
                     </h3>
                     <p style={{ margin: 0, fontSize: "0.813rem", color: "#666" }}>
-                      By GlowFash &middot; {byFormat(new Date(topOfWeekLarge.date))}
+                      By {siteMetadata.siteName} &middot; {byFormat(new Date(topOfWeekLarge.date))}
                     </p>
                   </div>
                 </Link>

@@ -88,7 +88,7 @@ export default function Footer() {
             <Link href={getHomeLink(lang)} className={styles.logo}>
               <Image
                 src="/assets/images/logo.png"
-                alt="GlowFash"
+                alt={siteMetadata.siteName}
                 width={200}
                 height={80}
                 className={styles.logoImage}
@@ -166,7 +166,7 @@ export default function Footer() {
 
         <div className={styles.footerBottom}>
           <p className={styles.copyright}>
-            © {currentYear} GlowFash. {t.copyright}
+            © {currentYear} {siteMetadata.siteName}. {t.copyright}
           </p>
           <p className={styles.brand}>
             <a href={siteMetadata.siteUrl} className={styles.brandLink}>
